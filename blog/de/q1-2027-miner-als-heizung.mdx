@@ -1,0 +1,74 @@
+---
+title: "Miner als Heizung: Ersetzt ein Antminer die Wärmepumpe?"
+date: "2027-01-01"
+description: "Ein ASIC ist ein nahezu 100-prozentiges Elektroheizgerät, das nebenbei Bitcoin verdient. Aber Wärmepumpen liefern pro kWh Strom das Drei- bis Vierfache an Wärme. Ein ehrlicher Physik- und Kostenvergleich — mit Live-Zahlen vom 1. Januar 2027."
+---
+
+In PV- und Heizungs-Foren taucht regelmäßig dieselbe Idee auf: Der ASIC-Miner, der den Solarüberschuss verstromt, erzeugt dabei Abwärme — warum also nicht gleich heizen, statt für teures Geld eine Wärmepumpe zu kaufen? Die Kurzantwort: Ein Miner ist physikalisch ein Elektroheizgerät mit fast 100 Prozent Wirkungsgrad, das zusätzlich Bitcoin erwirtschaftet. Eine Wärmepumpe erzeugt pro Kilowattstunde Strom aber das Drei- bis Vierfache an Wärme. Ob der Miner trotzdem gewinnt, entscheidet allein die Frage, welche Heizung er ersetzt — und was der Bitcoin-Ertrag ausmacht. Dieser Beitrag rechnet das mit aktuellen Feldtest-Daten und Live-Zahlen durch.
+
+## Die Physik: 1 kWh Strom wird nicht überall zu 1 kWh Wärme
+
+Ein Antminer wandelt praktisch die gesamte aufgenommene elektrische Leistung in Wärme um — deshalb braucht man im Sommer kühlere Räume oder Abluftleitungen für ihn. Gemessen am Wirkungsgrad der Umwandlung „Strom → Wärme“ ist er damit konkurrenzlos: 1 kWh Strom ergibt 1 kWh Wärme, wie ein Heizstab auch.
+
+Die Wärmepumpe spielt in einer anderen Liga, weil sie Wärme nicht erzeugt, sondern von draußen hereinpumpt. Der maßgebliche Wert ist die Jahresarbeitszahl (JAZ): das Verhältnis von abgegebener Wärme zu eingesetztem Strom über ein ganzes Jahr. Feldtests, die das Umweltbundesamt auswertet, kommen für Luft-Wärmepumpen auf mittlere JAZ-Werte von 2,4 bis 3,3 — je nachdem, ob Neu- oder Altbauten untersucht werden. Erdwärmepumpen erreichen in denselben Feldtests 3,0 bis 4,3. Der Abschlussbericht des Fraunhofer ISE zum Projekt „WP-QS im Bestand“ (veröffentlicht im November 2025, 77 gemessene Anlagen über vier Jahre) bestätigt das: Luft/Wasser-Wärmepumpen lagen im Mittel bei einer JAZ von 3,4 (Spanne 2,6 bis 4,9), Sole/Wasser-Anlagen bei 4,3.
+
+Wichtig für die kalte Jahreszeit: Auch bei Frost bleibt der Vorsprung bestehen, er schrumpft nur. Eine BMWK-Begleitstudie maß über alle untersuchten Systeme bei Außentemperaturen zwischen +5 °C und −10 °C eine mittlere JAZ von 2,74; selbst in extrem kalten Klimazonen wurden noch 1,2 bis 2,0 erreicht. Der Vergleich ist also nicht „Wärme ja oder nein“, sondern: Der Miner liefert seine Wärmekosten zu 1:1, die Wärmepumpe in der Realität etwa 1:3.
+
+## Heizleistung: Was ein S21 konkret liefert
+
+Die Bitmain-Spezifikation für den Antminer S21 nennt 200 TH/s bei 3.500 Watt Leistungsaufnahme an der Steckdose (17,5 J/TH) und maximal 76 dBA Geräuschpegel. Daraus folgt:
+
+- **Wärmeleistung:** rund 3,5 kW Dauerleistung — vergleichbar mit einem großen Elektrokonvektor.
+- **Wärmemenge im Dauerbetrieb:** ca. 84 kWh pro Tag, rund 30.660 kWh pro Jahr. Läuft das Gerät nur über die Heizperiode von etwa sechs Monaten, sind es gut 15.000 kWh Wärme.
+
+Das reicht, um ein gut gedämmtes Haus über den Winter grundzurechnen, aber es ersetzt keine Heizungsanlage, die an kalten Einzeltagen 10 kW oder mehr abrufen muss. Realistisch ist der Miner als Grundlast-Wärmequelle im beheizten Raum (Waschkeller, Werkstatt, Hobbyraum) oder als Ergänzung zu einem bestehenden System — nicht als alleinige Heizung mit Warmwasserbereitung in einem Bestandsbau mit Heizkörpern. Ein zweiter, oft unterschätzter Punkt: Die Wärme muss dorthin, wo sie gebraucht wird. Branchenübersichten zur Wärmerückgewinnung beziffern die Ausbeute bei reinen Luft-/Kanal-Lösungen auf etwa 50 bis 65 Prozent, bei Immersionskühlung auf 85 bis 95 Prozent. Ein Miner im unbeheizten Keller mit einem Loch in der Decke heizt also vor allem die Straße.
+
+## Die Economics: Live-Zahlen vom 1. Januar 2027
+
+Die SolarMiner-API lieferte am 1. Januar 2027: Bitcoin-Preis 47.064 €, Netzwerk-Schwierigkeit 1,2667 × 10¹⁴ (hochgerechnet rund 907 EH/s Netz-Hashrate), aktuelle Blockbelohnung 3,138 BTC. Daraus ergibt sich für einen S21 mit 200 TH/s im Rechenbeispiel:
+
+- **Bitcoin-Ertrag:** rund 0,0001 BTC pro Tag ≈ 4,70 €.
+- **Stromkosten:** 84 kWh/Tag. Auf die durchschnittlichen Haushaltsstrom-Neukundentarife in Deutschland gerechnet (38,9 ct/kWh laut BDEW-Strompreisanalyse Oktober 2026) sind das 32,68 € am Tag; selbst im Heizstromtarif mit getrennter Messung (Ø 29,0 ct/kWh, ebenfalls BDEW) bleiben 24,36 €.
+- **Rohe Mining-Bilanz:** minus 28 € bzw. minus 20 € pro Tag. Der Mining-Ertrag deckt bei den aktuellen Werten nur rund 14 bis 19 Prozent des Stromverbrauchs.
+
+Entscheidend ist aber die Gegenrechnung über die Wärme. Dieselbe Wärmemenge, die der Miner im Heizstromtarif bei 29 ct/kWh für 1 ct Wärme-Äquivalent pro kWh Strom erzeugt, kostet eine Wärmepumpe mit JAZ 3,4 nur rechnerisch 8,5 ct je gelieferte kWh Wärme (3,4 geteilt in 29 ct). Der Miner ist damit — ohne Mining-Ertrag gedacht — ungefähr dreimal so teurer wie die Wärmepumpe, und selbst mit den 4,70 € Tagesertrag bleibt er bei einem BTC-Preis um 47.000 € klar darüber: Rund 4,70 € Ertrag stehen 24,36 € Stromkosten gegenüber, die Wärme des Miners kostet netto also grob 23 ct/kWh statt 8,5 ct/kWh.
+
+Das deckt sich mit der Einschätzung von D-Central, dem seit Jahren meistzitierten Praxis-Portal für Home-Mining: Gegenüber elektrischer Widerstandsheizung (Heizstab, Nachtspeicher, electric baseboards) ist der Wärmeansatz 1:1 — dort wird der Miner zum „Heizgerät mit Bitcoin-Dividende“, dessen Nettobetriebskosten in der Heizperiode gegen null gehen können. Gegenüber einer Wärmepumpe mit COP ~3 ist der Miner dagegen rund dreimal so teure Wärme und kann nur über den Bitcoin-Ertrag gegen die Wärmepumpe bestehen — was bei niedrigen Kursen und hoher Difficulty eben gerade nicht aufgeht.
+
+## Aufstellung: Lärm, Elektrik, Temperatur
+
+Wer die Physik akzeptiert, scheitert in der Praxis meist an drei Dingen:
+
+1. **Lärm.** 76 dBA gibt Bitmain für den S21 bei maximaler Drehzahl an — das ist lauter als ein Geschirrspüler im Normalprogramm und eher das Niveau eines Staubsaugers. In Wohnräumen ist ein luftgekühlter ASIC ohne aufwendige Entkopplung (Schallkabine, Kanalführung nach außen) nicht dauerhaft erträglich. Leise Bauformen existieren: Kleinere Miner ab ~40–50 dBA, Wasserkühlung oder Immersionsbecken, dazu DIY-Drehteller und Ölbäder für die alten S9 — alles Varianten, die Heizleistung und Statik mitbedenken wollen.
+2. **Elektrik.** Der S21 braucht 220–277 V mit einem 20-A-Stromkreis; er zieht bei 240 V gut 14 A Dauerlast. Das sollte eine Elektrofachkraft prüfen, bevor ein Gerät dieser Klasse dauerhaft an einer Haushaltssteckdose hängt.
+3. **Temperaturfenster.** Bitmain spezifiziert den Betrieb von 0 bis 45 °C. Im Winter ist das unkritisch — der Miner arbeitet am liebsten dort, wo andere heizen wollen; im Sommer kippt das Bild komplett, dann ist er eine unerwünschte Last.
+
+## Wann Mining-Heizung die richtige Wahl ist — und wann nicht
+
+**Sinnvoll ist sie, wenn:**
+
+- die Alternativheizung elektrisch ist (Heizstab, alter Nachtspeicher, Zweitwohnsitz ohne Gasanschluss): Dann ist der Ansatz 1:1 und der Bitcoin-Ertrag echter Bonus.
+- überschüssiger PV- oder Vertragsstrom ohnehin keinen oder schlechten Verwertungspreis hat (Negativpreisstunden, Kappung der Einspeiseleistung) und der Wärmbedarf im selben Raum ansteht.
+- der Standort Lärm verkraftet (Keller, Werkstatt, Gewerbe) und die Wärme technisch sauber eingebunden wird (Kanal, Taucher, Immersion).
+- man die Hardware-Risiken (Difficulty, Kurs, Verschleiß) bewusst als Geschäft einkauft, nicht als Heizungsgarantie.
+
+**Nicht sinnvoll ist sie, wenn:**
+
+- eine Wärmepumpe eine real heizungsfähige Alternative ist: Mit gemessener JAZ 2,4–4,3 liefert sie die gleiche Wärme für etwa ein Drittel bis ein Viertel des Stroms. Kein Mining-Ertrag holt das bei aktuellen Kursen zuverlässig auf.
+- Warmwasser und Heizlast im Bestandsbau vollständig abgedeckt werden müssen: 3,5 kW sind Grundlast, keine Spitzenabdeckung an Frosttagen.
+- die Heizperiode vorbei ist: Außerhalb der Heizsaison gibt es keinen Wärme-Offset — dann steht der Miner wieder als reine Mining-Investition mit Residential-Strompreis da, was selten glänzt.
+- Lärmschutz oder Wärmetransport in die Wohnräume mehr kosten als die eingesparte Heizung.
+- das Gebäude gedämmt und an Fernwärme oder Gas mit gutem Satz angeschlossen ist: Auch gegen Gas zieht der Miner bei 1:1-Ansatz selten.
+
+Fazit: Der Antminer ersetzt die Wärmepumpe nicht — er konkurriert mit dem Heizstab und gewinnt dort. Als Überschussverwerter in einem elektrisch beheizten, lärmtoleranten Raum ist er ein Heizgerät, das sich einen Teil seines Strompreises zurückverdient; als Vollersatz für eine sauber geplante Wärmepumpe ist er bei den Zahlen von Anfang 2027 die deutlich teurere Wärmequelle. Ob sich die Rechnung für die eigene Anlage dreht, lässt sich mit den Live-Daten im [Ertragsrechner](/de/pv-mining-calculator) nachrechnen — Kurstabelle, Difficulty und der eigene Strompreis entscheiden, nicht die Forenmeinung. Keine Anlage der Welt macht aus einem Marktrisiko eine Heizungsversicherung; das hier ist eine technische Einordnung, keine Anlageberatung.
+
+## Quellen
+
+- [Bitmain — Antminer S21 Specification](https://support.bitmain.com/hc/en-us/articles/23794895251609-S21-Specification) (abgerufen am 1. Januar 2027)
+- [Umweltbundesamt — Umgebungswärme und Wärmepumpen](https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/umgebungswaerme-waermepumpen), zuletzt aktualisiert am 22. Dezember 2026
+- [Fraunhofer ISE — Forschungsprojekt WP-QS im Bestand](https://ise.fraunhofer.de/de/forschungsprojekte/wp-qs-im-bestand.html), Abschlussbericht November 2025; zusammenfassende Berichterstattung bei [finanztip](https://www.finanztip.de/daily/web/waermepumpe-zu-teuer-diese-zahl-zeigt-wie-effizient-sie-wirklich-laeuft)
+- [BMWK — Dritte wissenschaftliche Begleitung der Wärmepumpen-Offensive, Ergebnisbericht Kosten Material und Einbau](https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/Studien/ergebnisbericht-analyse-zu-kosten-fuer-material-und-einbau-von-waermepumpen.pdf) (JAZ-Feldwerte bei Außentemperaturen +5 bis −10 °C)
+- [BDEW — Strompreisanalyse Oktober 2026](https://bdew.de/media/documents/BDEW_Strompreisanalyse_102026_1.pdf) (Ø Haushaltsstrom-Neukundentarif 38,9 ct/kWh, Heizstrom 29,0 ct/kWh)
+- [D-Central — The State of Home Bitcoin Mining & Heat Reuse, H1 2026](https://d-central.tech/reports/home-bitcoin-mining-heat-reuse-2026-h1)
+- [SparkMoney Research — Mining Heat Reuse](https://spark.money/research/bitcoin-mining-heat-reuse-data-center-convergence) (Wärmerückgewinnungsgrade Immersion vs. Luftkanal)
+- SolarMiner Live-API: [mining-data?currency=EUR](https://api.solarminer.app/api/mining-data?currency=EUR), abgerufen am 1. Januar 2027

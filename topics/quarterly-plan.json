@@ -16,7 +16,8 @@
       "title_de": "Miner als Heizung: Ersetzt ein Antminer die Wärmepumpe?",
       "title_en": "The miner as a heater: Can an ASIC replace a heat pump?",
       "angle": "Ehrlicher physikalischer Vergleich kWh->Wärme vs. COP einer Wärmepumpe, Heizleistung je Anlagegröße, Lärm, Aufstellung, wann Mining-Heizung sinnvoll ist und wann nicht. Zielgruppe: PV- und Heizungs-Foren.",
-      "status": "open"
+      "status": "done",
+      "done_utc": "2027-01-01T10:03:01Z"
     },
     {
       "id": "q2-2027-tco-asic",

@@ -1,0 +1,74 @@
+---
+title: "The miner as a heater: Can an ASIC replace a heat pump?"
+date: "2027-01-01"
+description: "An ASIC is a near-100-percent electric heater that earns bitcoin on the side. But a heat pump delivers three to four times as much heat per kWh of electricity. An honest physics and cost comparison, using live data from 1 January 2027."
+---
+
+The same idea keeps resurfacing in PV and heating forums: the ASIC miner that digests surplus solar power produces waste heat anyway — so why buy an expensive heat pump instead of just heating with the miner? The short answer: physically, a miner is an electric heater with close to 100 percent conversion efficiency that additionally earns bitcoin. A heat pump, however, delivers three to four times as much heat per kilowatt-hour of electricity. Whether the miner still comes out ahead depends entirely on which heating system it replaces and how much the bitcoin revenue is worth. This post runs the numbers with current field-test data and live figures.
+
+## The physics: 1 kWh of electricity does not become 1 kWh of heat everywhere
+
+An Antminer converts virtually all of the electrical power it draws into heat — which is exactly why home miners need cooling in summer or duct the heat straight outside. Measured purely as “electricity to heat” conversion, it is unbeatable: 1 kWh of electricity yields 1 kWh of heat, just like a resistive heating element.
+
+The heat pump plays in a different league because it does not create heat, it moves heat in from outside. The relevant figure is the annual coefficient of performance (JAZ in German, COP on a yearly basis): delivered heat divided by consumed electricity over a full heating season. Field tests summarised by the German Environment Agency (Umweltbundesamt) report average annual COP values of 2.4 to 3.3 for air-source heat pumps, depending on whether new or existing buildings were measured. Ground-source systems reach 3.0 to 4.3 in the same tests. The final report of the Fraunhofer ISE project “WP-QS im Bestand” (published November 2025, 77 metered systems over four years) confirms the picture: air-to-water heat pumps averaged an annual COP of 3.4 (range 2.6 to 4.9), brine-to-water systems 4.3.
+
+That matters for the cold season, too: the lead does not disappear in frost, it merely shrinks. A BMWK accompanying study measured an average annual COP of 2.74 across all systems examined at outdoor temperatures between +5 °C and −10 °C, and even in extremely cold climates values of 1.2 to 2.0 were reached. So the comparison is not “heat or no heat” — the miner delivers heat at a 1:1 electricity ratio, the heat pump at roughly 1:3 in real operation.
+
+## Heating output: what an S21 actually delivers
+
+Bitmain's specification for the Antminer S21 lists 200 TH/s at 3,500 W drawn at the wall (17.5 J/TH) and a maximum noise level of 76 dBA. Which means:
+
+- **Heat output:** about 3.5 kW continuous — comparable to a large electric convector.
+- **Heat volume in continuous operation:** roughly 84 kWh per day, about 30,660 kWh per year. Run only across a heating season of around six months, that is a little over 15,000 kWh of heat.
+
+That is enough to carry a well-insulated house through winter on a base load, but it is not a heating system that has to deliver 10 kW or more on individual frosty days. Realistically, the miner is a base-load heat source in the room it sits in (laundry cellar, workshop, hobby room), or a supplement to an existing system — not the sole heat source for a retrofit building with radiators and domestic hot water. A second, often underestimated point: the heat has to end up where it is needed. Industry overviews of heat recovery put capture efficiency at roughly 50 to 65 percent for ducted air systems and 85 to 95 percent for immersion. A miner in an unheated cellar with a hole in the ceiling mostly heats the street.
+
+## The economics: live figures from 1 January 2027
+
+The SolarMiner API returned the following on 1 January 2027: bitcoin price 47,064 €, network difficulty 1.2667 × 10¹⁴ (implying roughly 907 EH/s of network hashrate), current block reward 3.138 BTC. For an S21 at 200 TH/s, the worked example looks like this:
+
+- **Bitcoin revenue:** about 0.0001 BTC per day ≈ €4.70.
+- **Electricity cost:** 84 kWh per day. At the average German household new-customer tariff (38.9 ct/kWh, BDEW price analysis of October 2026) that is €32.68 a day; even in a dedicated heat-pump tariff with separate metering (avg. 29.0 ct/kWh, also BDEW) it is €24.36.
+- **Raw mining balance:** minus €28 or minus €20 per day. At current values, mining revenue covers only about 14 to 19 percent of the electricity bill.
+
+The decisive comparison, though, runs through the heat. In a 29 ct/kWh tariff, the miner's electricity buys heat at 1:1. A heat pump with an annual COP of 3.4 delivers the same heat for a notional 8.5 ct per delivered kWh (29 ct divided by 3.4). The miner is therefore roughly three times more expensive as a heat source than the heat pump before any mining revenue — and even with €4.70 a day of revenue it stays clearly above that at a bitcoin price near €47,000: about €4.70 of revenue against €24.36 of electricity cost puts the miner's net heat at roughly 23 ct/kWh instead of 8.5 ct/kWh.
+
+That matches the standing assessment of D-Central, the most-cited practical reference for home mining: against electric-resistance heating (heating elements, night-storage heaters, baseboard heaters) the offset is 1:1, which turns the miner into a “heating appliance with a bitcoin dividend” whose net operating cost can approach zero through the heating season. Against a heat pump with COP ~3 the miner is roughly three times pricier heat and can only close the gap through bitcoin revenue — which at low prices and high difficulty is exactly what it fails to do.
+
+## Installation: noise, wiring, temperature
+
+Accepting the physics is one thing; three practical issues usually decide the outcome:
+
+1. **Noise.** Bitmain specifies 76 dBA for the S21 at maximum fan speed — louder than a dishwasher on a normal cycle, closer to a vacuum cleaner. In living space an air-cooled ASIC is not tolerable long term without serious decoupling (acoustic cabinet, ducting to the outside). Quieter formats exist: small miners around 40–50 dBA, hydro or immersion cooling, and DIY turntables and oil baths for old S9s — all variants that need heating and structural planning of their own.
+2. **Wiring.** The S21 needs 220–277 V on a 20 A circuit and draws just over 14 A continuous at 240 V. A qualified electrician should check that before a machine in this class runs permanently off a household socket.
+3. **Temperature window.** Bitmain specifies operation from 0 to 45 °C. In winter that is a non-issue — the miner is happiest exactly where you want to be warm; in summer the picture flips completely and it becomes an unwanted load.
+
+## When miner heating is the right call — and when it is not
+
+**It makes sense when:**
+
+- the alternative heating is electric (heating element, ageing night-storage heater, second home without a gas connection): the ratio is 1:1 and the bitcoin revenue is genuine upside.
+- surplus PV or contracted power has no good sales price anyway (negative-price hours, capped feed-in power) and the heat demand sits in the same room.
+- the location tolerates noise (cellar, workshop, commercial unit) and the heat is technically well integrated (ducting, immersion).
+- you knowingly buy the hardware risks (difficulty, price, wear) as a business, not as a heating guarantee.
+
+**It does not make sense when:**
+
+- a heat pump is a workable alternative: with measured annual COPs of 2.4 to 4.3 it delivers the same heat for about a quarter to a third of the electricity. No reliable mining revenue closes that gap at current prices.
+- the building needs full heat and domestic hot water coverage in a retrofit: 3.5 kW is base load, not peak coverage on frost days.
+- the heating season is over: outside it there is no heat offset at all, and the miner is back to being a plain residential-rate mining investment, which rarely shines.
+- noise protection or transporting heat into living space costs more than the heating it saves.
+- the building is insulated and connected to district heating or gas on good terms: even against gas, a 1:1 appliance rarely wins.
+
+Bottom line: the Antminer does not replace the heat pump — it competes with the heating element, and it wins there. As a surplus sink in an electrically heated, noise-tolerant room it is a heater that earns part of its own electricity bill back; as a full substitute for a properly planned heat pump it is the clearly more expensive heat source at the figures of early 2027. Whether the maths turns for your own system can be worked out with live data in the [yield calculator](/en/pv-mining-calculator) — price table, difficulty and your own electricity rate decide, not forum opinion. No machine on earth turns a market risk into a heating insurance policy; this is a technical assessment, not financial advice.
+
+## Sources
+
+- [Bitmain — Antminer S21 Specification](https://support.bitmain.com/hc/en-us/articles/23794895251609-S21-Specification) (accessed 1 January 2027)
+- [German Environment Agency (Umweltbundesamt) — Ambient heat and heat pumps](https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/umgebungswaerme-waermepumpen), last updated 22 December 2026
+- [Fraunhofer ISE — research project WP-QS im Bestand](https://ise.fraunhofer.de/de/forschungsprojekte/wp-qs-im-bestand.html), final report November 2025; summary reporting at [finanztip](https://www.finanztip.de/daily/web/waermepumpe-zu-teuer-diese-zahl-zeigt-wie-effizient-sie-wirklich-laeuft)
+- [German Federal Ministry for Economic Affairs (BMWK) — third scientific review of the heat-pump offensive, cost report](https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/Studien/ergebnisbericht-analyse-zu-kosten-fuer-material-und-einbau-von-waermepumpen.pdf) (field COP values at +5 to −10 °C)
+- [BDEW — electricity price analysis, October 2026](https://bdew.de/media/documents/BDEW_Strompreisanalyse_102026_1.pdf) (avg. household new-customer tariff 38.9 ct/kWh, heat-pump tariff 29.0 ct/kWh)
+- [D-Central — The State of Home Bitcoin Mining & Heat Reuse, H1 2026](https://d-central.tech/reports/home-bitcoin-mining-heat-reuse-2026-h1)
+- [SparkMoney Research — Mining Heat Reuse](https://spark.money/research/bitcoin-mining-heat-reuse-data-center-convergence) (heat-capture rates, immersion vs. ducted air)
+- SolarMiner live API: [mining-data?currency=EUR](https://api.solarminer.app/api/mining-data?currency=EUR), accessed 1 January 2027
